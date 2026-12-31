@@ -8,6 +8,51 @@
   :root { --pink:#e84f83; --rose:#a93e65; --cream:#fffaf8; }
   * { box-sizing:border-box; }
   body {
+<style>
+#shareBtn {
+  display: block;
+  margin: 25px auto;
+  padding: 15px 30px;
+  border: none;
+  border-radius: 35px;
+  background: linear-gradient(135deg, #ff4081, #ff80ab);
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 5px 15px #ff9fbd;
+}
+#shareBtn:hover {
+  transform: scale(1.05);
+}
+</style>
+
+<button id="shareBtn" onclick="shareCard()">
+  💌 Chia sẻ thiệp sinh nhật
+</button>
+
+<script>
+async function shareCard() {
+  const data = {
+    title: "Happy Birthday, Mẹ Yêu ❤️",
+    text: "Con gửi mẹ tấm thiệp sinh nhật đặc biệt!",
+    url: window.location.href
+  };
+
+  try {
+    if (navigator.share) {
+      await navigator.share(data);
+    } else {
+      await navigator.clipboard.writeText(data.url);
+      alert("Đã sao chép đường link thiệp!");
+    }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      alert("Không thể chia sẻ. Mẹ hãy sao chép đường link nhé!");
+    }
+  }
+}
+</script>
     margin:0; min-height:100vh; padding:34px 16px;
     font-family: "Segoe UI", Arial, sans-serif; color:#754052;
     background:
